@@ -14,7 +14,7 @@
     if (!button || !nav) return;
 
     var background = $$('main, .site-footer, .page-top, .skip-link, .site-header .brand');
-    var desktop = window.matchMedia('(min-width: 1081px)');
+    var desktop = window.matchMedia('(min-width: 1201px)');
 
     function setOpen(open) {
       button.setAttribute('aria-expanded', String(open));
@@ -94,21 +94,35 @@
   /* 現在地表示(グローバルナビ・事業内容の目次) ------------------------- */
   function initScrollSpy(linkSelector, onActive) {
     var links = $$(linkSelector);
-    if (!links.length || !('IntersectionObserver' in window)) return;
+    if (!links.length) return;
 
     var pairs = links.map(function (link) {
       return { link: link, target: document.getElementById(link.hash.slice(1)) };
     }).filter(function (pair) { return pair.target; });
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        pairs.forEach(function (pair) {
-          if (pair.target === entry.target) onActive(pair.link, entry.isIntersecting);
-        });
-      });
-    }, { rootMargin: '-40% 0px -60% 0px' });
+    var ticking = false;
 
-    pairs.forEach(function (pair) { observer.observe(pair.target); });
+    // 画面上部から40%の位置にあるセクションを現在地とする
+    function update() {
+      ticking = false;
+      var line = window.innerHeight * 0.4;
+      var states = pairs.map(function (pair) {
+        var rect = pair.target.getBoundingClientRect();
+        return rect.top <= line && rect.bottom > line;
+      });
+      pairs.forEach(function (pair, i) { onActive(pair.link, states[i]); });
+    }
+
+    function request() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    update();
   }
 
   /* お問い合わせフォーム ------------------------------------------------- */

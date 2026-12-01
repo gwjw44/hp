@@ -172,6 +172,8 @@ main:focus { outline: none; }
   background: var(--light-blue);
 }
 
+.nowrap { display: inline-block; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -232,6 +234,14 @@ main:focus { outline: none; }
   text-decoration: none;
 }
 
+@media (max-width: 640px) { .brand { font-size: 1rem; } }
+
+@media (max-width: 380px) {
+  .site-header__inner { gap: 8px; }
+  .site-header .brand { gap: 8px; font-size: .875rem; }
+  .site-header .brand img { width: 28px; }
+}
+
 .global-nav, .global-nav__list { display: flex; align-items: center; }
 .global-nav { gap: clamp(16px, 2vw, 32px); }
 .global-nav__list { gap: clamp(14px, 1.8vw, 28px); }
@@ -253,7 +263,7 @@ main:focus { outline: none; }
 
 .menu-button { display: none; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   :root { --header-h: 64px; }
 
   .menu-button {
@@ -593,10 +603,12 @@ main:focus { outline: none; }
   padding: 16px;
   border-radius: var(--radius);
   background: var(--white);
+  color: var(--text);
   text-align: center;
 }
 
-.certification__slot img { max-height: 96px; width: auto; }
+.certification__slot img { width: auto; max-height: 140px; }
+.certification__slot p { margin-top: 8px; font-size: .875rem; line-height: 1.6; }
 .certification__slot.is-empty { border: 1px dashed #6d86bd; background: none; color: #b9cae8; line-height: 1.5; }
 
 @media (max-width: 900px) { .security__grid { grid-template-columns: 1fr; } }
@@ -605,7 +617,17 @@ main:focus { outline: none; }
   .certification__slot { min-height: 88px; }
 }
 
+/* COMPANY */
+.company__grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 0 clamp(32px, 5vw, 80px); align-items: start; }
+.company__table { border-top: 3px solid var(--blue); }
+.company__table div { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.company__table dt { color: var(--navy); font-weight: 700; }
+
+@media (max-width: 960px) { .company__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .company__table div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; } }
+
 /* RECRUIT */
+.recruit { background: var(--tint); }
 .recruit__subtitle { margin-bottom: 20px; font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .job-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 56px); margin-bottom: 16px; }
 
@@ -644,7 +666,7 @@ main:focus { outline: none; }
 .job:hover::after { right: 8px; }
 
 .recruit__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px clamp(32px, 6vw, 88px); margin-top: clamp(56px, 7vw, 88px); }
-.persona-list li { padding: 14px 20px; background: var(--tint); color: var(--navy); font-weight: 700; line-height: 1.6; }
+.persona-list li { padding: 14px 20px; background: var(--white); color: var(--navy); font-weight: 700; line-height: 1.6; }
 .persona-list li + li { margin-top: 8px; }
 
 @media (max-width: 760px) {
@@ -717,6 +739,19 @@ main:focus { outline: none; }
 .policy h2 { margin-bottom: 12px; font-size: clamp(1.1875rem, 2.2vw, 1.4375rem); }
 .policy .text-link { display: inline-block; margin-top: 24px; }
 
+.policy section p + p { margin-top: 1em; }
+.clause-list { margin-top: 12px; }
+.clause-list li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
+.clause-list li + li { margin-top: 8px; }
+.policy__contact { margin-top: 24px; padding: clamp(20px, 3vw, 32px); background: var(--tint); }
+.policy__contact h2, .policy__contact h3 { margin-bottom: 8px; font-size: 1rem; }
+.policy address { font-style: normal; }
+.policy h3 { margin-bottom: 12px; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); }
+.policy__intro { margin-bottom: 48px; }
+.policy__intro p + p { margin-top: 1em; }
+.policy__sign { padding-top: 32px; border-top: 1px solid var(--line); }
+.policy__sign address { margin-top: 1em; }
+
 .cia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .cia li { padding: 22px; background: var(--tint); color: var(--navy); font-weight: 700; line-height: 1.5; }
 .cia span { display: block; color: var(--blue); font-family: var(--font-en); font-size: .9375rem; }
@@ -729,6 +764,8 @@ main:focus { outline: none; }
 .site-footer__nav { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 48px; }
 .site-footer__nav a { display: inline-block; padding-block: 5px; color: var(--navy); font-size: .9375rem; text-decoration: none; }
 .site-footer__nav a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .3em; }
+.site-footer__address { margin-top: 12px; color: var(--text-muted); font-size: .875rem; font-style: normal; line-height: 1.8; }
+.site-footer__mark { display: block; width: 110px; margin-top: 20px; }
 .site-footer__legal { margin-top: 40px; color: var(--text-muted); font-size: .8125rem; }
 .site-footer__legal small { font-size: inherit; }
 
