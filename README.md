@@ -1,6 +1,6 @@
 # コーポレートサイト
 
-HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド不要で、そのままWebサーバーに配置できます。
+HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド不要で、そのままWebサーバーに配置できます(フォームの送信のみPHPを使用)。
 
 ## ファイル構成
 
@@ -10,6 +10,7 @@ HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド
 ├── privacy.html    個人情報保護方針
 ├── contact-privacy.html  個人情報の取り扱いについて(問合せ時・フォームの同意対象)
 ├── security.html   情報セキュリティ基本方針
+├── contact.php     お問い合わせフォームのメール送信処理
 ├── css/style.css   全ページ共通スタイル(色・余白は冒頭の :root で管理)
 ├── js/main.js      全ページ共通スクリプト
 ├── images/         図版(SVG)、OGP画像、アイコン
@@ -21,7 +22,7 @@ HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド
 | 項目 | 現状 | 対応 |
 | --- | --- | --- |
 | ロゴ | 仮(`images/favicon.svg`、`apple-touch-icon.png`) | 正式ロゴに差し替え |
-| フォーム送信先 | 未設定 | 「お問い合わせフォーム」参照 |
+| フォーム送信先 | `info@hightechsystems.co.jp`(`contact.php`) | PHPが使えるサーバーで送受信テスト |
 | 導入事例 | サンプル | 実際の事例に差し替え、「※掲載内容はサンプルです。」を削除 |
 | プライバシーマーク | `images/PrivacyMark.png`(登録番号入り) | 更新時に画像、登録番号(`index.html` の2か所)、全4ページのフッター画像のalt属性を更新 |
 | 個人情報の取り扱い(問合せ時) | 支給文面を修正済み | 個人情報保護管理者による最終確認 |
@@ -31,23 +32,19 @@ HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド
 
 ## お問い合わせフォーム
 
-送信には受信用サーバー(自社APIまたはフォームサービス)が必要です。送信先が未設定の間は送信せず、受付停止のメッセージを表示します。
+フォームの内容は `contact.php` が受け取り、`info@hightechsystems.co.jp` 宛にメールで送信します。宛先は `contact.php` の `MAIL_TO` で変更できます。
 
-1. `index.html` の `<form id="contact-form" data-endpoint="">` に送信先URLを設定します。
-2. 別ドメインへ送る場合は、`index.html` のCSP(`connect-src 'self'`)にそのドメインを追加します。受信側ではCORSの許可が必要です。
+- **動作条件**: PHP 7.4以上、mbstring、メール送信機能(sendmail等)が使えるサーバー。GitHub Pagesなどの静的ホスティングでは動作しません(送信エラーが表示されます)。
+- **送信元**: `MAIL_FROM` のドメインのSPFに、公開サーバーを含めてください。含まれていないと迷惑メール扱いになる場合があります。
+- **許可するドメイン**: `ALLOWED_HOSTS` 以外からの送信は拒否します。テスト環境で試す場合は、そのホスト名を一時的に追加してください。
+- **送信制限**: 同一IPから10分間に5回までです。
+- **公開前の確認**: 本番サーバーで実際に送信し、`info@hightechsystems.co.jp` に届くことを確認してください。
 
-```html
-connect-src 'self' https://form.example.com;
-```
+別の受信先を使う場合は、`index.html` の `data-endpoint` を変更します。応答はHTTP 2xxかつ `{"ok": true}` のJSONを成功として扱います。別ドメインへ送る場合は、CSPの `connect-src` への追加と、受信側のCORS許可が必要です。
 
-- 送信形式は `multipart/form-data` のPOSTです。HTTP 2xxを成功として扱います。
-- 項目は `company` / `name` / `email` / `tel` / `message` / `consent` です。
-- `website` はスパム判定用です。値が入っていれば受信側で破棄してください。
-- ブラウザ側の検証は回避できるため、**受信側でも** 入力検証、同意の確認、送信回数制限、メールヘッダーインジェクション対策を実装してください。
+## 認証ロゴの追加
 
-## 認証ロゴの掲載
-
-`index.html` の `certification__slot` の中身を画像に差し替え、`is-empty` クラスを外します(記述例はHTML内コメント)。画像は `images/` に置き、掲載状況に合わせて下の注記を更新してください。
+`index.html` の `certification__list` に `<li class="certification__slot">` を追加します。画像は `images/` に置き、alt属性に認証名を記載してください。
 
 ## サーバー設定
 

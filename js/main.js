@@ -231,6 +231,10 @@
         body: new FormData(form)
       }).then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (result) {
+        // PHPが動作しない環境などで、誤って完了と表示しないための確認
+        if (!result || result.ok !== true) throw new Error('Unexpected response');
         form.reset();
         setStatus('お問い合わせを受け付けました。内容を確認のうえ、担当者よりご連絡いたします。', 'success');
       }).catch(function (error) {

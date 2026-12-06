@@ -406,20 +406,12 @@
       </div>
       <div class="container certification" data-reveal>
         <h3 class="security__subtitle">認証取得</h3>
-        <!--
-          認証ロゴ掲載スペース
-          取得後は .certification__slot の中身を以下のように差し替え、is-empty クラスを外してください。
-          <img src="images/cert-isms.png" alt="ISMS認証マーク" width="200" height="100" loading="lazy">
-        -->
         <ul class="certification__list">
-          <li class="certification__slot is-empty">ISMS</li>
-          <li class="certification__slot is-empty">ISO 27001</li>
           <li class="certification__slot">
             <img src="images/PrivacyMark.png" alt="プライバシーマーク" width="200" height="200" loading="lazy">
             <p>登録番号 <span class="nowrap">第17005111(01)号</span></p>
           </li>
         </ul>
-        <p class="note">ISMS・ISO 27001のロゴは、認証取得後に掲載します。</p>
       </div>
     </section>
 
@@ -500,8 +492,8 @@
 
         <div class="contact__panel">
           <noscript><p class="form-status is-error">お問い合わせフォームのご利用には、JavaScriptを有効にしてください。</p></noscript>
-          <!-- data-endpoint に送信先URLを設定してください(README「お問い合わせフォーム」参照)。 -->
-          <form class="form" id="contact-form" method="post" data-endpoint="" novalidate>
+          <!-- 宛先メールアドレスは contact.php で設定します(README「お問い合わせフォーム」参照)。 -->
+          <form class="form" id="contact-form" method="post" data-endpoint="contact.php" novalidate>
             <div class="field">
               <label for="company-name">会社名 <span class="field__badge">任意</span></label>
               <input type="text" id="company-name" name="company" autocomplete="organization" maxlength="100">
