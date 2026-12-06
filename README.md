@@ -21,7 +21,7 @@ HTML5 / CSS3 / Vanilla JS のみで構成した静的サイトです。ビルド
 
 | 項目 | 現状 | 対応 |
 | --- | --- | --- |
-| ロゴ | 仮(`images/favicon.svg`、`apple-touch-icon.png`) | 正式ロゴに差し替え |
+| ロゴ | I案(ハイスピード)に決定。`images/logo.svg`(ヘッダー・フッター)、`favicon.svg`、`apple-touch-icon.png`、`ogp.png` | 他の案は `images/logo/` に保管 |
 | フォーム送信先 | `info@hightechsystems.co.jp`(`contact.php`) | PHPが使えるサーバーで送受信テスト |
 | 導入事例 | サンプル | 実際の事例に差し替え、「※掲載内容はサンプルです。」を削除 |
 | プライバシーマーク | `images/PrivacyMark.png`(登録番号入り) | 更新時に画像、登録番号(`index.html` の2か所)、全4ページのフッター画像のalt属性を更新 |
