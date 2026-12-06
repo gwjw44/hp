@@ -594,12 +594,13 @@ main:focus { outline: none; }
 }
 
 .certification { margin-top: clamp(48px, 6vw, 80px); }
-.certification__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 14px; }
+.certification__list { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .certification__slot {
   display: grid;
   place-items: center;
-  min-height: 128px;
+  width: 260px;
+  max-width: 100%;
   padding: 16px;
   border-radius: var(--radius);
   background: var(--white);
@@ -609,12 +610,11 @@ main:focus { outline: none; }
 
 .certification__slot img { width: auto; max-height: 140px; }
 .certification__slot p { margin-top: 8px; font-size: .875rem; line-height: 1.6; }
-.certification__slot.is-empty { border: 1px dashed #6d86bd; background: none; color: #b9cae8; line-height: 1.5; }
 
 @media (max-width: 900px) { .security__grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
-  .security__list, .certification__list { grid-template-columns: 1fr; }
-  .certification__slot { min-height: 88px; }
+  .security__list { grid-template-columns: 1fr; }
+  .certification__slot { width: 100%; }
 }
 
 /* COMPANY */
